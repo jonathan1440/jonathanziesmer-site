@@ -1,36 +1,254 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ShardDiagram from '../components/ShardDiagram.astro';
 import { site } from '../data/site';
-
-const description =
-  'Software engineer working in Python, TypeScript, and AWS. Currently at Point Loma Nazarene University.';
+import { caseStudies, closing, experience, hero, principles } from '../data/portfolio';
 ---
 
-<BaseLayout title={site.name} description={description}>
-  <h1 class="home-title text-4xl text-ink">{site.name}</h1>
-  <p class="mt-4 font-mono text-xs tracking-wide text-muted">{site.role}</p>
-  <div class="mt-8 max-w-[65ch] space-y-4">
-    <p>
-      Software engineer working in Python, TypeScript, and AWS. I currently own enterprise
-      integrations and CI/CD standards at Point Loma Nazarene University.
+<BaseLayout title={site.name} description={site.description}>
+  <section id="top" class="hero" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+      <h1 id="hero-heading">{hero.headline}</h1>
+      <p class="subline">{hero.subline}</p>
+      <p class="title-line">{hero.titleLine}</p>
+      <div class="ctas">
+        <a class="cta" href="#work">See the work</a>
+        <a class="cta cta-secondary" href={site.resumeHref}>Resume</a>
+      </div>
+    </div>
+    <ShardDiagram />
+  </section>
+
+  <section id="experience" class="block" aria-labelledby="experience-heading">
+    <h2 id="experience-heading"><span class="num">01</span> Experience</h2>
+    {
+      experience.map((role) => (
+        <article class="role">
+          <h3>
+            {role.org} · {role.title}
+          </h3>
+          <p class="meta">{role.meta}</p>
+          <ul>
+            {role.bullets.map((bullet) => (
+              <li>
+                <strong>{bullet.label}:</strong> {bullet.text}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </section>
+
+  <section id="work" class="block" aria-labelledby="work-heading">
+    <h2 id="work-heading"><span class="num">02</span> Case studies</h2>
+    {
+      caseStudies.map((study) => (
+        <article class="study">
+          <h3>{study.title}</h3>
+          {study.note ? <p class="note">{study.note}</p> : null}
+          {study.parts.map((part) => (
+            <p>
+              <strong>{part.label}.</strong> {part.text}
+            </p>
+          ))}
+        </article>
+      ))
+    }
+  </section>
+
+  <section id="principles" class="block" aria-labelledby="principles-heading">
+    <h2 id="principles-heading"><span class="num">03</span> Principles</h2>
+    <ul class="principles">
+      {
+        principles.map((item) => (
+          <li>
+            <strong>{item.label}</strong> {item.text}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="close" class="block close" aria-labelledby="close-heading">
+    <h2 id="close-heading" class="sr-only">Closing</h2>
+    <p class="thesis">{closing.line}</p>
+    <ul class="links">
+      <li><a href={site.linkedin}>LinkedIn</a></li>
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href="#resume-todo">Resume TODO</a></li>
+    </ul>
+    <p id="resume-todo" class="todo">
+      TODO: resume PDF. generated/resume-senior.pdf is not in the career repo, so this is not a file download.
     </p>
-    <p>
-      Before that I built the automated onboarding pipeline for a multi-tenant platform serving
-      600+ clients, and I still own systems from design through production.
-    </p>
-  </div>
-  <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-    <a
-      href="/projects"
-      class="rounded-[2px] bg-accent px-4 py-2 text-sm text-white hover:bg-accent-dark"
-    >
-      View my work
-    </a>
-    <a href="/contact" class="text-sm text-ink underline-offset-4 hover:text-accent hover:underline">
-      Get in touch
-    </a>
-  </div>
-  <p class="mt-16 border-t border-line pt-6 font-mono text-xs text-muted">
-    5 years in production · Python, TypeScript, AWS
-  </p>
+  </section>
 </BaseLayout>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-top: 2.5rem;
+  }
+
+  h1 {
+    margin: 0;
+    max-width: 16ch;
+    font-size: 2.25rem;
+    line-height: 1.15;
+    font-weight: 460;
+  }
+
+  .subline,
+  .title-line {
+    max-width: 42rem;
+  }
+
+  .subline {
+    margin: 1.25rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .title-line {
+    margin: 1rem 0 0;
+    color: #3e4c59;
+    font-size: 0.95rem;
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    background: #1e4d8c;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .cta:hover {
+    background: #163968;
+  }
+
+  .cta-secondary {
+    background: transparent;
+    color: #1e4d8c;
+    outline: 1px solid #1e4d8c;
+  }
+
+  .cta-secondary:hover {
+    background: #e6edf2;
+  }
+
+  .block {
+    padding-top: 4.5rem;
+  }
+
+  h2 {
+    margin: 0 0 1.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .num {
+    display: inline-block;
+    margin-right: 0.6rem;
+    color: #1e4d8c;
+  }
+
+  .role,
+  .study {
+    margin-top: 2.25rem;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.35;
+  }
+
+  .meta,
+  .note {
+    margin: 0.35rem 0 0;
+    color: #3e4c59;
+  }
+
+  ul {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin-top: 0.9rem;
+    max-width: 68ch;
+  }
+
+  .study p,
+  .note {
+    max-width: 68ch;
+  }
+
+  .study p {
+    margin: 0.9rem 0 0;
+  }
+
+  .principles li {
+    margin-top: 1.25rem;
+  }
+
+  .close {
+    padding-bottom: 4.5rem;
+  }
+
+  .thesis {
+    margin: 0;
+    max-width: 22ch;
+    font-family: 'Fraunces Variable', ui-serif, Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 460;
+    line-height: 1.25;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .links a {
+    color: #1e4d8c;
+  }
+
+  .todo {
+    margin: 1rem 0 0;
+    max-width: 68ch;
+    color: #3e4c59;
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 960px) {
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+      align-items: end;
+      gap: 3rem;
+      padding-top: 4rem;
+    }
+
+    h1 {
+      font-size: 3.25rem;
+    }
+  }
+</style>

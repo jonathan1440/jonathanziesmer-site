@@ -1,8 +1,7 @@
 ---
 import '../styles/global.css';
-import Footer from '../components/Footer.astro';
-import Nav from '../components/Nav.astro';
 import SEO from '../components/SEO.astro';
+import { site } from '../data/site';
 
 interface Props {
   title: string;
@@ -20,17 +19,78 @@ const { title, description } = Astro.props;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <SEO title={title} description={description} />
   </head>
-  <body class="flex min-h-screen flex-col bg-background font-sans text-base text-ink antialiased">
-    <a
-      href="#content"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-20 focus:bg-background focus:px-3 focus:py-2"
-    >
-      Skip to content
-    </a>
-    <Nav />
-    <main id="content" class="mx-auto w-full max-w-content flex-1 px-5 pb-16 pt-14">
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="bar">
+        <a class="name" href="#top">{site.name}</a>
+        <nav aria-label="Sections">
+          <a href="#experience">01 Experience</a>
+          <a href="#work">02 Case studies</a>
+          <a href="#principles">03 Principles</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
       <slot />
     </main>
-    <Footer />
   </body>
 </html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.75rem;
+    z-index: 10;
+    padding: 0.4rem 0.7rem;
+    background: #f4f6f8;
+    transform: translateY(-200%);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+
+  header {
+    border-bottom: 1px solid #d3dce3;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+  }
+
+  .name {
+    color: #12171c;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: #12171c;
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+  }
+
+  main {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 1.25rem 1rem;
+  }
+</style>
