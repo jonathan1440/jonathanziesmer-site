@@ -1,0 +1,201 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+/**
+ * Ritmo diagram slot.
+ * Drop in public/diagrams/ritmo.webp, .png, .jpg, .jpeg, or .svg.
+ * Optional edges, drawn last: public/diagrams/ritmo-edges.svg.
+ * Until a file exists, the frame is a labeled placeholder, not an architecture.
+ * prefers-reduced-motion renders the assembled frame with no motion.
+ */
+const imageNames = ['ritmo.webp', 'ritmo.png', 'ritmo.jpg', 'ritmo.jpeg', 'ritmo.svg'] as const;
+const diagramsDir = join(process.cwd(), 'public', 'diagrams');
+const imageName = imageNames.find((name) => existsSync(join(diagramsDir, name)));
+const diagramSrc = imageName ? `/diagrams/${imageName}` : null;
+
+const edgesPath = join(diagramsDir, 'ritmo-edges.svg');
+const edgesMarkup = existsSync(edgesPath) ? readFileSync(edgesPath, 'utf8') : null;
+
+const shards = [
+  { top: '0%', right: '66.667%', bottom: '50%', left: '0%', dx: '-14%', dy: '-16%', rot: '-5deg', delay: '0ms' },
+  { top: '0%', right: '33.333%', bottom: '50%', left: '33.333%', dx: '6%', dy: '-18%', rot: '4deg', delay: '80ms' },
+  { top: '0%', right: '0%', bottom: '50%', left: '66.667%', dx: '16%', dy: '-12%', rot: '6deg', delay: '160ms' },
+  { top: '50%', right: '66.667%', bottom: '0%', left: '0%', dx: '-16%', dy: '14%', rot: '4deg', delay: '240ms' },
+  { top: '50%', right: '33.333%', bottom: '0%', left: '33.333%', dx: '-4%', dy: '18%', rot: '-3deg', delay: '320ms' },
+  { top: '50%', right: '0%', bottom: '0%', left: '66.667%', dx: '14%', dy: '12%', rot: '-5deg', delay: '400ms' },
+] as const;
+---
+
+<figure class="shard-diagram" aria-labelledby="ritmo-diagram-caption">
+  <div
+    class:list={['stage', diagramSrc ? 'has-diagram' : 'is-placeholder']}
+    data-diagram-src={diagramSrc ?? '/diagrams/ritmo.png'}
+    data-edges-src="/diagrams/ritmo-edges.svg"
+  >
+    {
+      shards.map((shard) => (
+        <div
+          class="shard"
+          style={`--top:${shard.top};--right:${shard.right};--bottom:${shard.bottom};--left:${shard.left};--dx:${shard.dx};--dy:${shard.dy};--rot:${shard.rot};--delay:${shard.delay};`}
+        >
+          {diagramSrc ? (
+            <img src={diagramSrc} alt="" width="640" height="400" decoding="async" />
+          ) : (
+            <span class="pane" />
+          )}
+        </div>
+      ))
+    }
+    {
+      edgesMarkup ? (
+        <div class="edges" set:html={edgesMarkup} />
+      ) : (
+        <svg class="edges seam-edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="97" height="97" pathLength="1" />
+        </svg>
+      )
+    }
+    {!diagramSrc && <p class="tbd">Ritmo diagram TBD</p>}
+  </div>
+  <figcaption id="ritmo-diagram-caption">
+    {
+      diagramSrc
+        ? 'Ritmo architecture diagram.'
+        : 'Ritmo diagram TBD. The drawing has not been supplied. These pieces are a placeholder, not an architecture.'
+    }
+  </figcaption>
+</figure>
+
+<style>
+  .shard-diagram {
+    margin: 0;
+  }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #e6edf2;
+  }
+
+  .shard {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(var(--top) var(--right) var(--bottom) var(--left));
+    opacity: 1;
+    transform: none;
+  }
+
+  .pane,
+  .shard img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pane {
+    background: #e6edf2;
+  }
+
+  .shard img {
+    object-fit: cover;
+  }
+
+  .edges {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 1;
+  }
+
+  .edges :global(svg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .seam-edges rect {
+    stroke: #1e4d8c;
+    stroke-width: 2;
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .tbd {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 50%;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    padding: 0.45rem 0.7rem;
+    background: #f4f6f8;
+    color: #12171c;
+    border: 1px solid #1e4d8c;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    max-width: 65ch;
+    color: #3e4c59;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .shard {
+      animation: shard-settle 0.85s cubic-bezier(0.16, 0.84, 0.22, 1) both;
+      animation-delay: var(--delay);
+    }
+
+    .edges {
+      animation: edge-snap 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-delay: 1.35s;
+    }
+
+    .seam-edges rect {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: edge-draw 0.32s ease-in both;
+      animation-delay: 1.35s;
+    }
+  }
+
+  @keyframes shard-settle {
+    from {
+      opacity: 0.2;
+      transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot));
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes edge-snap {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes edge-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

@@ -1,4 +1,6 @@
-# jonathanziesmer.com — Site Spec
+# jonathanziesmer.com site spec
+
+The public page is the portfolio brief: one page, numbered sections, no contact form, no running or coaching content. This document describes the previous multi-page site and is not the current contract. See `AGENTS.md`.
 
 ## Purpose
 

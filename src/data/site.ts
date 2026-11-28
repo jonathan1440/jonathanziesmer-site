@@ -2,17 +2,9 @@ export const site = {
   name: 'Jonathan Ziesmer',
   role: 'Software Engineer',
   email: 'jztrailg@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/jonathan-ziesmer/',
-  github: 'https://github.com/jonathan1440',
+  linkedin: 'https://linkedin.com/in/jonathan-ziesmer/',
   url: 'https://jonathanziesmer.com',
-  resumePath: '/resume.pdf',
+  resumeHref: '#resume-todo',
   description:
-    'Software engineer working in Python, TypeScript, and AWS. Portfolio and resume for Jonathan Ziesmer.',
+    'Pipelines, integrations, and delivery platforms that move data and code between systems without losing anything on the way.',
 } as const;
-
-export const nav = [
-  { href: '/about', label: 'About' },
-  { href: '/experience', label: 'Experience' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/contact', label: 'Contact' },
-] as const;

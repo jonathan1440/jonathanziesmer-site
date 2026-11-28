@@ -3,64 +3,59 @@
 
 @import "@fontsource-variable/fraunces/standard.css";
 @import "@fontsource-variable/dm-sans";
-@import "@fontsource-variable/jetbrains-mono";
 
 @layer base {
   html {
-    background-color: #ffffff;
-    color: #0f1117;
+    background-color: #f4f6f8;
+    color: #12171c;
+    scroll-behavior: smooth;
   }
 
   body {
+    margin: 0;
+    background-color: #f4f6f8;
+    color: #12171c;
     font-family: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
     text-rendering: optimizeLegibility;
   }
 
   h1 {
     font-family: "Fraunces Variable", ui-serif, Georgia, serif;
-    font-weight: 400;
-    font-variation-settings: "opsz" 144, "wght" 400;
+    font-weight: 460;
+    font-variation-settings: "opsz" 144, "wght" 460;
   }
 
   h2,
-  h3,
-  h4 {
+  h3 {
     font-family: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
-    font-weight: 600;
   }
 
   :focus-visible {
-    outline: 2px solid #0057ff;
-    outline-offset: 2px;
-  }
-}
-
-@keyframes home-rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.4rem);
+    outline: 2px solid #1e4d8c;
+    outline-offset: 3px;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  a {
+    color: #1e4d8c;
   }
-}
-
-.home-title {
-  animation: home-rise 200ms ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-title {
-    animation: none;
+  html {
+    scroll-behavior: auto;
   }
 }
 
-summary::-webkit-details-marker {
-  display: none;
-}
-
-summary {
-  list-style: none;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
